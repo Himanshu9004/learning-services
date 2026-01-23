@@ -2,17 +2,16 @@ package com.learning.payment.dto;
 
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
 public class OrderDto {
-    private Integer id;
-    private Integer userId;
-    private Integer learnerId;
-    private BigDecimal totalAmount;
-    private BigDecimal discountAmount;
-    private BigDecimal finalAmount;
+    private Integer id; // Changed from Long to Integer
+    private String userId;
+    private String learnerId;
+    private Integer totalAmount; // Changed from BigDecimal to Integer
+    private Integer discountAmount; // Changed from BigDecimal to Integer
+    private Integer finalAmount; // Changed from BigDecimal to Integer
     private String currency;
     private Integer couponId;
     private String status;
@@ -24,4 +23,3 @@ public class OrderDto {
     private LocalDateTime updatedAt;
 
 }
-

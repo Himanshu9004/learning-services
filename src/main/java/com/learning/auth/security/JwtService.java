@@ -1,7 +1,7 @@
 package com.learning.auth.security;
 
-import com.learning.auth.model.User;
-import com.learning.auth.model.constant.Constants;
+import com.learning.auth.model.auth.UserAuth;
+import com.learning.common.constant.Constants;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -51,9 +51,9 @@ public class JwtService {
     return (extractedUsername.equals(username) && !isTokenExpired(token));
   }
 
-  public String generateToken(final User user) {
+  public String generateToken(final UserAuth user) {
     Map<String, Object> claims = prepareClaims(user);
-    return createToken(claims, user.getPhoneNumber());
+    return createToken(claims, user.getUsername());
   }
 
   private String createToken(Map<String, Object> claims, String username) {
@@ -76,10 +76,10 @@ public class JwtService {
     return Keys.hmacShaKeyFor(keyBytes);
   }
 
-  private static Map<String, Object> prepareClaims(User user) {
+  private static Map<String, Object> prepareClaims(UserAuth user) {
     final Map<String, Object> claims = new HashMap<>();
     claims.put(Constants.USER_ID, user.getUserId());
-    claims.put(Constants.PHONE_NUMBER, user.getPhoneNumber());
+    claims.put(Constants.PHONE_NUMBER, user.getMobile());
     claims.put(Constants.EMAIL, user.getEmail());
     return claims;
   }

@@ -1,9 +1,9 @@
 package com.learning.auth.security.filter;
 
+import com.learning.auth.service.UserLoginService;
 import com.learning.common.cache.RedisService;
-import com.learning.auth.model.User;
+import com.learning.auth.model.auth.UserAuth;
 import com.learning.auth.security.JwtService;
-import com.learning.auth.service.UserAuthService;
 import jakarta.annotation.Nonnull;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -23,7 +23,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
   @Autowired private JwtService jwtService;
 
-  @Autowired private UserAuthService userAuthService;
+  @Autowired private UserLoginService userLoginService;
 
   @Autowired private RedisService redisService; // Inject RedisService to check blacklist
 
@@ -56,7 +56,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     // If username is extracted and no authentication is currently set in SecurityContext
     if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
       // Load user details from the database (or cache)
-      User user = userAuthService.userByPhoneNumber(username);
+      UserAuth user = (UserAuth) userLoginService.loadUserByUsername(username);
 
       // Validate the token: check against user details and ensure it's not blacklisted
       if (jwtService.validateToken(token, user.getUsername())

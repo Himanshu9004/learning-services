@@ -1,54 +1,57 @@
 package com.learning.course.dao.entity;
 
-import com.learning.common.domain.course.CourseIntro;
-import com.learning.common.domain.course.AdditionalProperties;
-import com.learning.common.domain.course.Price;
-import com.learning.common.domain.course.Instructor;
-import com.learning.common.domain.course.Participants;
-import com.learning.common.domain.course.Feedback;
-import com.learning.common.domain.course.CurriculumItem;
-import jakarta.persistence.Id;
+import com.learning.common.constants.CourseEnums.DifficultyLevel;
+import com.learning.common.constants.CourseEnums.Status;
+import com.learning.common.converter.ListToJsonConverter;
+import jakarta.persistence.*;
 import lombok.Data;
-import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 @Data
-@Document(collection = "courses") // Maps this class to the 'courses' collection
+@Entity
+@Table(name = "courses")
 public class Course {
     @Id
-    private String id;
-    private String name;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    private Integer businessId;
+    private Integer categoryId;
+    private Integer subCategoryId;
+    private Integer instructorId;
+
     private String title;
+    private String subtitle;
     private String description;
-    private String logo; // Main course logo/image URL
-    private List<String> categoryIds; // References to Category IDs
-    private List<String> subCategoryIds; // References to SubCategory IDs
-    private String skillLevel; // e.g., "Beginner", "Intermediate", "Advanced"
     private String language;
 
-    // Nested object for course introduction details
-    private CourseIntro courseIntro;
+    @Enumerated(EnumType.STRING)
+    private DifficultyLevel difficultyLevel;
 
-    // Nested object for additional course properties
-    private AdditionalProperties additionalProperties;
+    private String thumbnailUrl;
+    private String trailerVideoUrl;
 
-    private String mode; // e.g., "online", "offline", "hybrid"
+    private Double price;
+    private Double discountPrice;
+    private String currency;
+    private Boolean isFree;
 
-    // Nested object for price details
-    private Price price;
+    @Convert(converter = ListToJsonConverter.class)
+    private List<String> requirements;
 
-    // Nested object for instructor details
-    private Instructor instructor;
+    @Convert(converter = ListToJsonConverter.class)
+    private List<String> learningOutcomes;
 
-    // Nested object for participant statistics
-    private Participants participants;
+    @Enumerated(EnumType.STRING)
+    private Status status;
 
-    // List of feedback objects
-    private List<Feedback> feedbacks;
+    private Timestamp approvedAt;
+    private Long approvedBy;
+    private String approvalRemark;
+    private Integer totalDurationMinutes;
 
-    // List of curriculum items
-    private List<CurriculumItem> curriculum;
-
-    // Removed all nested classes. Now using separate classes from common.domain.course package
+    private Timestamp createdAt;
+    private Timestamp updatedAt;
 }

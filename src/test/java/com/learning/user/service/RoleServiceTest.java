@@ -1,37 +1,31 @@
 package com.learning.user.service;
 
-import com.learning.user.entity.RoleEntity;
-import com.learning.user.entity.UserRoleEntity;
-import com.learning.user.repository.RoleRepository;
-import com.learning.user.repository.UserRepository;
-import com.learning.user.repository.UserRoleRepository;
+import com.learning.auth.dao.repository.RoleRepository;
+import com.learning.auth.dao.repository.UserLoginRepository;
+import com.learning.auth.dao.repository.UserRoleRepository;
+import com.learning.auth.service.RoleService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class RoleServiceTest {
-    private RoleRepository roleRepository;
-    private UserRoleRepository userRoleRepository;
-    private UserRepository userRepository;
     private RoleService roleService;
 
     @BeforeEach
     void setup() {
-        roleRepository = mock(RoleRepository.class);
-        userRoleRepository = mock(UserRoleRepository.class);
-        userRepository = mock(UserRepository.class);
+        RoleRepository roleRepository = mock(RoleRepository.class);
+        UserRoleRepository userRoleRepository = mock(UserRoleRepository.class);
+        UserLoginRepository userRepository = mock(UserLoginRepository.class);
         roleService = new RoleService(roleRepository, userRoleRepository, userRepository);
     }
 
     @Test
     void assignRole_userNotFoundThrows() {
-        when(userRepository.existsById(1)).thenReturn(false);
-        assertThrows(RuntimeException.class, () -> roleService.assignRole(1, null));
+        UserLoginRepository userRepository = mock(UserLoginRepository.class);
+        when(userRepository.existsById(1L)).thenReturn(false);
+        assertThrows(RuntimeException.class, () -> roleService.assignRole("2345", null));
     }
 }
-

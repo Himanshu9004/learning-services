@@ -1,15 +1,20 @@
 package com.learning.course.controller;
 
-import com.learning.common.domain.CourseDetails;
+import com.learning.course.dto.CourseRequest;
+import com.learning.course.dto.CourseResponse;
 import com.learning.course.service.CourseService;
-import java.util.List;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
+@Tag(name = "Course API", description = "API for managing courses")
 @RestController
-@RequestMapping("/api/courses") // Base path for all course endpoints
+@RequestMapping("/api/courses")
 public class CourseController {
 
     private final CourseService courseService;
@@ -19,52 +24,38 @@ public class CourseController {
         this.courseService = courseService;
     }
 
+    @Operation(summary = "Create a new course")
     @PostMapping
-    public ResponseEntity<CourseDetails> createCourse(@RequestBody CourseDetails courseDetails) {
-        CourseDetails createdCourse = courseService.createCourse(courseDetails);
+    public ResponseEntity<CourseResponse> createCourse(@RequestBody CourseRequest courseRequest) {
+        CourseResponse createdCourse = courseService.createCourse(courseRequest);
         return new ResponseEntity<>(createdCourse, HttpStatus.CREATED);
     }
 
+    @Operation(summary = "Get course by ID")
+    @GetMapping("/{id}")
+    public ResponseEntity<CourseResponse> getCourseById(@PathVariable Integer id) {
+        CourseResponse course = courseService.getCourseById(id);
+        return new ResponseEntity<>(course, HttpStatus.OK);
+    }
+
+    @Operation(summary = "List all courses")
     @GetMapping
-    public ResponseEntity<List<CourseDetails>> getAllCourses() {
-        List<CourseDetails> courses = courseService.getAllCourses();
+    public ResponseEntity<List<CourseResponse>> getAllCourses() {
+        List<CourseResponse> courses = courseService.getAllCourses();
         return new ResponseEntity<>(courses, HttpStatus.OK);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<CourseDetails> getCourseById(@PathVariable String id) {
-        return courseService.getCourseById(id)
-                .map(course -> new ResponseEntity<>(course, HttpStatus.OK))
-                .orElseGet(() -> new ResponseEntity<>(HttpStatus.NOT_FOUND));
-    }
-
+    @Operation(summary = "Update course by ID")
     @PutMapping("/{id}")
-    public ResponseEntity<CourseDetails> updateCourse(@PathVariable String id, @RequestBody CourseDetails courseDetails) {
-        CourseDetails updatedCourse = courseService.updateCourse(id, courseDetails);
+    public ResponseEntity<CourseResponse> updateCourse(@PathVariable Integer id, @RequestBody CourseRequest courseRequest) {
+        CourseResponse updatedCourse = courseService.updateCourse(id, courseRequest);
         return new ResponseEntity<>(updatedCourse, HttpStatus.OK);
     }
 
+    @Operation(summary = "Delete course by ID")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteCourse(@PathVariable String id) {
+    public ResponseEntity<Void> deleteCourse(@PathVariable Integer id) {
         courseService.deleteCourse(id);
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-    }
-
-    @GetMapping("/by-category/{categoryId}")
-    public ResponseEntity<List<CourseDetails>> getCoursesByCategoryId(@PathVariable String categoryId) {
-        List<CourseDetails> courses = courseService.getCoursesByCategoryId(categoryId);
-        return new ResponseEntity<>(courses, HttpStatus.OK);
-    }
-
-    @GetMapping("/by-subcategory/{subcategoryId}")
-    public ResponseEntity<List<CourseDetails>> getCoursesBySubCategoryId(@PathVariable String subcategoryId) {
-        List<CourseDetails> courses = courseService.getCoursesBySubCategoryId(subcategoryId);
-        return new ResponseEntity<>(courses, HttpStatus.OK);
-    }
-
-    @GetMapping("/by-skill-level/{skillLevel}")
-    public ResponseEntity<List<CourseDetails>> getCoursesBySkillLevel(@PathVariable String skillLevel) {
-        List<CourseDetails> courses = courseService.getCoursesBySkillLevel(skillLevel);
-        return new ResponseEntity<>(courses, HttpStatus.OK);
     }
 }

@@ -1,16 +1,11 @@
 package com.learning.user.service;
 
-import com.learning.common.utility.OtpUtil;
 import com.learning.common.utility.SmsSender;
-import com.learning.user.entity.AuthOtpEntity;
-import com.learning.user.repository.AuthOtpRepository;
-import com.learning.user.repository.UserRepository;
+import com.learning.auth.dao.repository.AuthOtpRepository;
+import com.learning.auth.dao.repository.UserLoginRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Mockito;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -20,14 +15,14 @@ import static org.mockito.Mockito.*;
 public class OtpServiceTest {
 
     private AuthOtpRepository otpRepository;
-    private UserRepository userRepository;
+    private UserLoginRepository userRepository;
     private SmsSender smsSender;
     private OtpService otpService;
 
     @BeforeEach
     void setup() {
         otpRepository = mock(AuthOtpRepository.class);
-        userRepository = mock(UserRepository.class);
+        userRepository = mock(UserLoginRepository.class);
         smsSender = mock(SmsSender.class);
         otpService = new OtpService(otpRepository, userRepository, smsSender);
     }

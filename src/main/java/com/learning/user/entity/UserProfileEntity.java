@@ -15,7 +15,7 @@ public class UserProfileEntity {
 
     @Id
     @Column(name = "user_id")
-    private Integer userId;
+    private String userId;
 
     @Column(name = "first_name", length = 100)
     private String firstName;
@@ -41,12 +41,22 @@ public class UserProfileEntity {
     @Column(length = 100)
     private String country = "India";
 
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
     @Column(name = "updated_at")
     private LocalDateTime updatedAt;
+
+    @Column(name = "is_active")
+    private Boolean isActive;
+
+    @PrePersist
+    public void prePersist() {
+        this.createdAt = LocalDateTime.now();
+    }
 
     @PreUpdate
     public void preUpdate() {
         this.updatedAt = LocalDateTime.now();
     }
 }
-

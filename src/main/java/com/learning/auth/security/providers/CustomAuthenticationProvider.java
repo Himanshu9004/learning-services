@@ -1,7 +1,7 @@
 package com.learning.auth.security.providers;
 
-import com.learning.auth.model.AuthResponse;
-import com.learning.auth.model.User;
+import com.learning.auth.model.auth.AuthResponse;
+import com.learning.auth.model.auth.UserAuth;
 import com.learning.auth.security.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,11 +17,11 @@ public class CustomAuthenticationProvider {
   private final AuthenticationManager authenticationManager;
   private final JwtService jwtService;
 
-  public AuthResponse authenticateAndGenerateToken(User user) {
+  public AuthResponse authenticateAndGenerateToken(UserAuth user) {
     Authentication authentication =
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(
-                    user.getPhoneNumber(), user.getPhoneNumber()));
+                    user.getMobile(), user.getMobile()));
 
     if (authentication.isAuthenticated()) {
       String token = jwtService.generateToken(user);

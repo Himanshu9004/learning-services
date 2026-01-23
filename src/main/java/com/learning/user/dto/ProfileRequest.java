@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 public class ProfileRequest {
     @NotNull
-    private Integer userId;
+    private String userId;
 
     @Size(max = 100)
     private String firstName;
@@ -28,4 +28,3 @@ public class ProfileRequest {
     private String state;
     private String country;
 }
-

@@ -1,10 +1,10 @@
 package com.learning.common.domain;
 
 
+import com.learning.common.Feedback;
 import com.learning.common.domain.course.AdditionalProperties;
 import com.learning.common.domain.course.CourseIntro;
 import com.learning.common.domain.course.CurriculumItem;
-import com.learning.common.domain.course.Feedback;
 import com.learning.common.domain.course.Instructor;
 import com.learning.common.domain.course.Participants;
 import com.learning.common.domain.course.Price;

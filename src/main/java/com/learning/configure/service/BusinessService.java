@@ -2,8 +2,8 @@ package com.learning.configure.service;
 
 import com.learning.configure.dto.BusinessRequest;
 import com.learning.configure.dto.BusinessResponse;
-import com.learning.configure.entity.BusinessEntity;
-import com.learning.configure.repository.BusinessRepository;
+import com.learning.configure.dao.entity.BusinessEntity;
+import com.learning.configure.dao.repository.BusinessRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

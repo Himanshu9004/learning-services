@@ -12,5 +12,5 @@ public class CategoryRequest {
     private String lang;
     private Boolean isActive;
     private Integer displayOrder;
+    private String region;
 }
-

@@ -2,9 +2,9 @@ package com.learning.configure.service;
 
 import com.learning.configure.dto.SubCategoryDetailRequest;
 import com.learning.configure.dto.SubCategoryDetailResponse;
-import com.learning.configure.entity.SubCategoryDetailEntity;
-import com.learning.configure.repository.SubCategoryDetailRepository;
-import com.learning.configure.repository.SubCategoryRepository;
+import com.learning.configure.dao.entity.SubCategoryDetailEntity;
+import com.learning.configure.dao.repository.SubCategoryDetailRepository;
+import com.learning.configure.dao.repository.SubCategoryRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

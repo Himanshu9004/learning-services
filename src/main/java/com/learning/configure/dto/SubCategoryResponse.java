@@ -18,5 +18,5 @@ public class SubCategoryResponse {
     private Integer displayOrder;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private String region;
 }
-

@@ -3,7 +3,6 @@ package com.learning.payment.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -12,13 +11,13 @@ import java.time.LocalDateTime;
 public class OrderEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private Integer id; // Changed from Long to Integer
 
     @Column(name = "user_id", nullable = false)
-    private Integer userId;
+    private String userId;
 
     @Column(name = "learner_id", nullable = false)
-    private Integer learnerId;
+    private String learnerId;
 
     @Column(name = "order_reference_id", nullable = false)
     private String orderReferenceId;
@@ -26,14 +25,14 @@ public class OrderEntity {
     @Column(name = "order_type", nullable = false)
     private String orderType;
 
-    @Column(name = "total_amount", nullable = false, precision = 10, scale = 2)
-    private BigDecimal totalAmount;
+    @Column(name = "total_amount", nullable = false)
+    private Integer totalAmount; // Changed from BigDecimal to Integer
 
-    @Column(name = "discount_amount", precision = 10, scale = 2)
-    private BigDecimal discountAmount;
+    @Column(name = "discount_amount")
+    private Integer discountAmount; // Changed from BigDecimal to Integer
 
-    @Column(name = "final_amount", nullable = false, precision = 10, scale = 2)
-    private BigDecimal finalAmount;
+    @Column(name = "final_amount", nullable = false)
+    private Integer finalAmount; // Changed from BigDecimal to Integer
 
     private String currency;
 
@@ -54,4 +53,3 @@ public class OrderEntity {
     private LocalDateTime updatedAt;
 
 }
-

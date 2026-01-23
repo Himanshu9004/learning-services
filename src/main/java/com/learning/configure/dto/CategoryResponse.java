@@ -17,5 +17,5 @@ public class CategoryResponse {
     private Integer displayOrder;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private String region;
 }
-

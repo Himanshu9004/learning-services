@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 public class TransactionEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id; // Changed from Long to Integer
 
     @Column(name = "order_id", nullable = false)
     private Integer orderId;
@@ -22,8 +22,8 @@ public class TransactionEntity {
     private String gatewayOrderId;
     private String paymentMode;
 
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal amount;
+    @Column(nullable = false, precision = 10)
+    private Integer amount;
 
     private String status;
     private String failureReason;
@@ -33,4 +33,3 @@ public class TransactionEntity {
 
     private LocalDateTime transactionDate;
 }
-

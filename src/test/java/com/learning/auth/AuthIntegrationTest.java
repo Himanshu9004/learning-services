@@ -1,10 +1,10 @@
 package com.learning.auth;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.learning.auth.model.LoginResponse;
-import com.learning.auth.model.Response;
-import com.learning.auth.model.VerifyOtpRequest;
-import com.learning.auth.service.OTPService;
+import com.learning.auth.model.auth.LoginResponse;
+import com.learning.common.domain.ApiResponse;
+import com.learning.auth.model.otp.VerifyOtpRequest;
+import com.learning.auth.service.AuthOtpService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -34,7 +34,7 @@ public class AuthIntegrationTest {
     private MockMvc mockMvc;
 
     @MockBean
-    private OTPService otpService;
+    private AuthOtpService otpService;
 
     @Autowired
     private ObjectMapper objectMapper;
@@ -44,7 +44,7 @@ public class AuthIntegrationTest {
         // Arrange: mock OTP verify to return a LoginResponse with a token "test-token"
         LoginResponse lr = new LoginResponse();
         lr.setJwtToken("test-token");
-        Response<LoginResponse> resp = new Response<>();
+        ApiResponse<LoginResponse> resp = new ApiResponse<>();
         resp.setResponsePayload(lr);
         resp.setResultCode((byte)0);
         when(otpService.verifyOTP(any(VerifyOtpRequest.class))).thenReturn(resp);

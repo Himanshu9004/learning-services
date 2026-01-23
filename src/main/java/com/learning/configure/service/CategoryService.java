@@ -2,9 +2,9 @@ package com.learning.configure.service;
 
 import com.learning.configure.dto.CategoryRequest;
 import com.learning.configure.dto.CategoryResponse;
-import com.learning.configure.entity.CategoryEntity;
-import com.learning.configure.repository.CategoryRepository;
-import com.learning.configure.repository.BusinessRepository;
+import com.learning.configure.dao.entity.CategoryEntity;
+import com.learning.configure.dao.repository.CategoryRepository;
+import com.learning.configure.dao.repository.BusinessRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

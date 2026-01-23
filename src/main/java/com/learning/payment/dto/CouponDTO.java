@@ -2,7 +2,6 @@ package com.learning.payment.dto;
 
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -16,9 +15,9 @@ public class CouponDTO {
     private Integer courseId;
     private Integer batchId;
     private String discountType;
-    private BigDecimal discountValue;
-    private BigDecimal maxDiscountAmount;
-    private BigDecimal minOrderAmount;
+    private Integer discountValue; // Changed from BigDecimal to Integer
+    private Integer maxDiscountAmount; // Changed from BigDecimal to Integer
+    private Integer minOrderAmount; // Changed from BigDecimal to Integer
     private LocalDateTime startDate;
     private LocalDateTime expiryDate;
     private Integer usageLimitPerUser;
@@ -26,4 +25,3 @@ public class CouponDTO {
     private Integer timesUsed;
     private Boolean isActive;
 }
-

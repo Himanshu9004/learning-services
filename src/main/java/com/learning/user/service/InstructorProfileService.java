@@ -1,10 +1,9 @@
 package com.learning.user.service;
 
+import com.learning.user.dto.InstructorProfileRequest;
+import com.learning.user.dto.InstructorProfileResponse;
 import com.learning.user.entity.InstructorProfileEntity;
-import com.learning.auth.dao.entity.UserAuthEntity;
-import com.learning.auth.dao.repository.UserAuthRepository;
-import com.learning.common.domain.instructor.InstructorProfileData;
-import com.learning.common.utility.ObjectMapperUtility;
+import com.learning.user.repository.InstructorProfileRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -12,70 +11,101 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class InstructorProfileService {
+
     @Autowired
-    private InstructorProfileDaoService daoService;
-    @Autowired
-    private UserAuthRepository userAuthRepository;
+    private InstructorProfileRepository repository;
 
-    public InstructorProfileData createOrUpdateProfile(InstructorProfileData dto) {
-        // Step 1: Validate instructorId and phone number in userAuth
-        UserAuthEntity userAuth = userAuthRepository.findByUserId(String.valueOf(dto.getInstructorId()));
-        if (userAuth == null || !userAuth.getPhoneNumber().equals(dto.getPhoneNumber())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "InstructorId and phone number must exist and match in userAuth");
+    public InstructorProfileResponse createProfile(InstructorProfileRequest request) {
+        if (repository.findByUserId(request.getUserId()).isPresent()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Instructor profile already exists");
         }
-
-        // Step 2: Check if instructor profile exists by instructorId and phone number
-        Optional<InstructorProfileEntity> existingProfile = daoService.findByInstructorId(dto.getInstructorId())
-            .filter(profile -> profile.getPhoneNumber().equals(dto.getPhoneNumber()));
-
-        InstructorProfileEntity profile;
-        if (existingProfile.isEmpty()) {
-            // Step 3: Create new instructor profile and update userAuth
-            profile = toEntity(dto);
-            // Uniqueness checks (merged with OR statement)
-            boolean emailExists = daoService.findByEmail(profile.getEmail()).isPresent();
-            boolean phoneExists = daoService.findByPhoneNumber(profile.getPhoneNumber()).isPresent();
-            if (emailExists || phoneExists) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, emailExists ? "Email already exists" : "Phone number already exists");
-            }
-        } else {
-            // Step 3: Update existing instructor profile and userAuth
-            profile = existingProfile.get();
-            ObjectMapperUtility.copyNonNullProperties(dto, profile);
-        }
-        InstructorProfileEntity saved = daoService.save(profile);
-        // Update userauth
-        userAuth.setName(saved.getDisplayName());
-        userAuth.setPhoneNumber(saved.getPhoneNumber());
-        userAuth.setEmail(saved.getEmail());
-        userAuthRepository.save(userAuth);
-        return toDTO(saved);
+        InstructorProfileEntity entity = toEntity(request);
+        repository.save(entity);
+        return toResponse(entity);
     }
 
-    public List<InstructorProfileData> getAllProfiles() {
-        return daoService.findAll().stream().map(this::toDTO).toList();
+    public InstructorProfileResponse updateProfile(String userId, InstructorProfileRequest request) {
+        InstructorProfileEntity entity = repository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Instructor profile not found"));
+        updateEntity(entity, request);
+        repository.save(entity);
+        return toResponse(entity);
     }
 
-    public Optional<InstructorProfileData> getProfileById(Long id) {
-        return daoService.findById(id).map(this::toDTO);
+    public InstructorProfileResponse getProfile(String userId) {
+        InstructorProfileEntity entity = repository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Instructor profile not found"));
+        return toResponse(entity);
     }
 
-    public void softDeleteProfile(Long id) {
-        daoService.softDelete(id);
+    public List<InstructorProfileResponse> getAllProfiles() {
+        return repository.findAll().stream().map(this::toResponse).collect(Collectors.toList());
     }
 
-    private InstructorProfileEntity toEntity(InstructorProfileData dto) {
+    public void deleteProfile(String userId) {
+        InstructorProfileEntity entity = repository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Instructor profile not found"));
+        repository.delete(entity);
+    }
+
+    private InstructorProfileEntity toEntity(InstructorProfileRequest request) {
         InstructorProfileEntity entity = new InstructorProfileEntity();
-        ObjectMapperUtility.copyNonNullProperties(dto, entity);
+        entity.setUserId(request.getUserId());
+        entity.setHeadline(request.getHeadline());
+        entity.setBiography(request.getBiography());
+        entity.setIntroVideoUrl(request.getIntroVideoUrl());
+        entity.setTotalExperienceYears(request.getTotalExperienceYears());
+        entity.setQualifications(request.getQualifications());
+        entity.setCurrentOrganization(request.getCurrentOrganization());
+        entity.setExpertiseTags(request.getExpertiseTags());
+        entity.setTeachingLanguages(request.getTeachingLanguages());
+        entity.setTeachingMode(request.getTeachingMode());
+        entity.setResumeUrl(request.getResumeUrl());
+        entity.setLinkedinProfile(request.getLinkedinProfile());
+        entity.setVerificationStatus(InstructorProfileEntity.VerificationStatus.valueOf(request.getVerificationStatus()));
+        entity.setRejectionReason(request.getRejectionReason());
+        entity.setIsFeatured(request.getIsFeatured());
         return entity;
     }
 
-    private InstructorProfileData toDTO(InstructorProfileEntity entity) {
-        InstructorProfileData dto = new InstructorProfileData();
-        ObjectMapperUtility.copyNonNullProperties(entity, dto);
-        return dto;
+    private void updateEntity(InstructorProfileEntity entity, InstructorProfileRequest request) {
+        if (request.getHeadline() != null) entity.setHeadline(request.getHeadline());
+        if (request.getBiography() != null) entity.setBiography(request.getBiography());
+        if (request.getIntroVideoUrl() != null) entity.setIntroVideoUrl(request.getIntroVideoUrl());
+        if (request.getTotalExperienceYears() != null) entity.setTotalExperienceYears(request.getTotalExperienceYears());
+        if (request.getQualifications() != null) entity.setQualifications(request.getQualifications());
+        if (request.getCurrentOrganization() != null) entity.setCurrentOrganization(request.getCurrentOrganization());
+        if (request.getExpertiseTags() != null) entity.setExpertiseTags(request.getExpertiseTags());
+        if (request.getTeachingLanguages() != null) entity.setTeachingLanguages(request.getTeachingLanguages());
+        if (request.getTeachingMode() != null) entity.setTeachingMode(request.getTeachingMode());
+        if (request.getResumeUrl() != null) entity.setResumeUrl(request.getResumeUrl());
+        if (request.getLinkedinProfile() != null) entity.setLinkedinProfile(request.getLinkedinProfile());
+        if (request.getVerificationStatus() != null) entity.setVerificationStatus(InstructorProfileEntity.VerificationStatus.valueOf(request.getVerificationStatus()));
+        if (request.getRejectionReason() != null) entity.setRejectionReason(request.getRejectionReason());
+        if (request.getIsFeatured() != null) entity.setIsFeatured(request.getIsFeatured());
+    }
+
+    private InstructorProfileResponse toResponse(InstructorProfileEntity entity) {
+        InstructorProfileResponse response = new InstructorProfileResponse();
+        response.setUserId(entity.getUserId());
+        response.setHeadline(entity.getHeadline());
+        response.setBiography(entity.getBiography());
+        response.setIntroVideoUrl(entity.getIntroVideoUrl());
+        response.setTotalExperienceYears(entity.getTotalExperienceYears());
+        response.setQualifications(entity.getQualifications());
+        response.setCurrentOrganization(entity.getCurrentOrganization());
+        response.setExpertiseTags(entity.getExpertiseTags());
+        response.setTeachingLanguages(entity.getTeachingLanguages());
+        response.setTeachingMode(entity.getTeachingMode());
+        response.setResumeUrl(entity.getResumeUrl());
+        response.setLinkedinProfile(entity.getLinkedinProfile());
+        response.setVerificationStatus(entity.getVerificationStatus().name());
+        response.setRejectionReason(entity.getRejectionReason());
+        response.setIsFeatured(entity.getIsFeatured());
+        return response;
     }
 }

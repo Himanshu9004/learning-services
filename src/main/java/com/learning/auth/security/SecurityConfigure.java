@@ -1,8 +1,8 @@
 package com.learning.auth.security;
 
 import com.learning.auth.security.filter.JwtAuthFilter;
-import com.learning.auth.service.UserAuthService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.learning.auth.service.UserLoginService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -19,27 +19,23 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+@RequiredArgsConstructor
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity // Enables method-level security (e.g., @PreAuthorize)
 public class SecurityConfigure {
 
-    @Autowired
-    private JwtAuthFilter authFilter;
-
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-
-    @Autowired
-    private UserAuthService userAuthService;
+    private final JwtAuthFilter authFilter;
+    private final PasswordEncoder passwordEncoder;
+    private final UserLoginService userLoginService;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http.csrf(AbstractHttpConfigurer::disable) // Disable CSRF for stateless API
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/login/**","/openapi/content/**","/public/health/**").permitAll() // Allow registration and login without authentication
-                        .requestMatchers("/auth/welcome").authenticated() // /welcome requires authentication
-                        .requestMatchers("/auth/admin").hasRole("ADMIN") // /admin requires ADMIN role
+                        .requestMatchers("/auth/login/**","/openapi/content/**","/public/health/**").permitAll()
+                        .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()// Allow registration and login without authentication
+                        .requestMatchers("/api/roles/**").hasRole("ADMIN")// /admin requires ADMIN role
                         .anyRequest().authenticated() // All other requests require authentication
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Set session management to stateless
@@ -57,7 +53,7 @@ public class SecurityConfigure {
     @Bean
     public AuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userAuthService);
+        authenticationProvider.setUserDetailsService(userLoginService);
         authenticationProvider.setPasswordEncoder(passwordEncoder);
         return authenticationProvider;
     }

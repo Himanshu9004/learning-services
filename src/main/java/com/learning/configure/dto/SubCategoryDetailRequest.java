@@ -10,5 +10,5 @@ public class SubCategoryDetailRequest {
     private String description;
     private String params; // JSON string
     private Boolean isActive;
+    private String region;
 }
-

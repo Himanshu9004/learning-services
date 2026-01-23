@@ -3,7 +3,6 @@ package com.learning.payment.entity;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
@@ -30,14 +29,14 @@ public class CouponEntity {
     @Column(nullable = false)
     private String discountType;
 
-    @Column(nullable = false, precision = 10, scale = 2)
-    private BigDecimal discountValue;
+    @Column(nullable = false, precision = 10)
+    private Integer discountValue; // Changed from BigDecimal to Integer
 
-    @Column(precision = 10, scale = 2)
-    private BigDecimal maxDiscountAmount;
+    @Column(precision = 10)
+    private Integer maxDiscountAmount; // Changed from BigDecimal to Integer
 
-    @Column(precision = 10, scale = 2)
-    private BigDecimal minOrderAmount;
+    @Column(precision = 10)
+    private Integer minOrderAmount; // Changed from BigDecimal to Integer
 
     private LocalDateTime startDate;
     private LocalDateTime expiryDate;
@@ -52,4 +51,3 @@ public class CouponEntity {
     private LocalDateTime createdAt;
 
 }
-

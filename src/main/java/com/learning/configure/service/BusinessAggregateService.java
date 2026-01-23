@@ -1,8 +1,8 @@
 package com.learning.configure.service;
 
 import com.learning.configure.dto.*;
-import com.learning.configure.repository.BusinessAggregatorView;
-import com.learning.configure.repository.BusinessRepository;
+import com.learning.configure.dao.repository.BusinessAggregatorView;
+import com.learning.configure.dao.repository.BusinessRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.*;

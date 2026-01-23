@@ -1,15 +1,16 @@
 package com.learning.course.service;
 
-import com.learning.common.domain.CourseDetails;
-import com.learning.common.utility.ObjectMapperUtility;
 import com.learning.course.dao.entity.Course;
 import com.learning.course.dao.repository.CourseRepository;
-import java.util.List;
-import java.util.Optional;
+import com.learning.course.dto.CourseRequest;
+import com.learning.course.dto.CourseResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CourseService {
@@ -21,70 +22,120 @@ public class CourseService {
         this.courseRepository = courseRepository;
     }
 
-    public CourseDetails createCourse(CourseDetails courseDetails) {
-        Course course = toCourse(courseDetails);
-        if (courseRepository.findByName(course.getName()).isPresent()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Course with name '" + course.getName() + "' already exists.");
-        }
-        Course saved = courseRepository.save(course);
-        return toCourseDetails(saved);
+    public CourseResponse createCourse(CourseRequest courseRequest) {
+        Course course = mapToEntity(courseRequest);
+        Course savedCourse = courseRepository.save(course);
+        return mapToResponse(savedCourse);
     }
 
-    public List<CourseDetails> getAllCourses() {
+    public List<CourseResponse> getAllCourses() {
         return courseRepository.findAll().stream()
-                .map(this::toCourseDetails)
-                .toList();
+                .map(this::mapToResponse)
+                .collect(Collectors.toList());
     }
 
-    public Optional<CourseDetails> getCourseById(String id) {
-        return courseRepository.findById(id).map(this::toCourseDetails);
-    }
-
-    public CourseDetails updateCourse(String id, CourseDetails courseDetails) {
+    public CourseResponse getCourseById(Integer id) {
         Course course = courseRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found with id " + id));
-        ObjectMapperUtility.copyNonNullProperties(courseDetails, course);
-        Course updated = courseRepository.save(course);
-        return toCourseDetails(updated);
+                .orElseThrow(() -> new RuntimeException("Course not found"));
+        return mapToResponse(course);
     }
 
-    public void deleteCourse(String id) {
-        if (!courseRepository.existsById(id)) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Course not found with id " + id);
-        }
+    public CourseResponse updateCourse(Integer id, CourseRequest courseRequest) {
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Course not found"));
+        updateEntity(course, courseRequest);
+        Course updatedCourse = courseRepository.save(course);
+        return mapToResponse(updatedCourse);
+    }
+
+    public void deleteCourse(Integer id) {
         courseRepository.deleteById(id);
     }
 
-    public List<CourseDetails> getCoursesByCategoryId(String categoryId) {
-        return courseRepository.findByCategoryIdsContaining(categoryId)
-                .stream()
-                .map(this::toCourseDetails)
-                .toList();
+    public void approveCourse(Integer courseId) {
+        Course course = courseRepository.findById(courseId)
+                .orElseThrow(() -> new RuntimeException("Course not found"));
+        course.setApprovedAt(Timestamp.from(Instant.now()));
+        courseRepository.save(course);
     }
 
-    public List<CourseDetails> getCoursesBySubCategoryId(String subCategoryId) {
-        return courseRepository.findBySubCategoryIdsContaining(subCategoryId)
-                .stream()
-                .map(this::toCourseDetails)
-                .toList();
-    }
-
-    public List<CourseDetails> getCoursesBySkillLevel(String skillLevel) {
-        return courseRepository.findBySkillLevel(skillLevel)
-                .stream()
-                .map(this::toCourseDetails)
-                .toList();
-    }
-
-    private Course toCourse(CourseDetails details) {
+    private Course mapToEntity(CourseRequest request) {
         Course course = new Course();
-        ObjectMapperUtility.copyNonNullProperties(details, course);
+        course.setBusinessId(request.getBusinessId());
+        course.setCategoryId(request.getCategoryId());
+        course.setSubCategoryId(request.getSubCategoryId());
+        course.setInstructorId(request.getInstructorId());
+        course.setTitle(request.getTitle());
+        course.setSubtitle(request.getSubtitle());
+        course.setDescription(request.getDescription());
+        course.setLanguage(request.getLanguage());
+        course.setDifficultyLevel(request.getDifficultyLevel());
+        course.setThumbnailUrl(request.getThumbnailUrl());
+        course.setTrailerVideoUrl(request.getTrailerVideoUrl());
+        course.setPrice(request.getPrice());
+        course.setDiscountPrice(request.getDiscountPrice());
+        course.setCurrency(request.getCurrency());
+        course.setIsFree(request.getIsFree());
+        course.setRequirements(request.getRequirements());
+        course.setLearningOutcomes(request.getLearningOutcomes());
+        course.setStatus(request.getStatus());
+        course.setApprovedAt(Timestamp.from(Instant.now()));
+        course.setApprovedBy(request.getApprovedBy());
+        course.setApprovalRemark(request.getApprovalRemark());
+        course.setTotalDurationMinutes(request.getTotalDurationMinutes());
         return course;
     }
 
-    private CourseDetails toCourseDetails(Course course) {
-        CourseDetails details = new CourseDetails();
-        ObjectMapperUtility.copyNonNullProperties(course, details);
-        return details;
+    private CourseResponse mapToResponse(Course course) {
+        CourseResponse response = new CourseResponse();
+        response.setId(course.getId());
+        response.setBusinessId(course.getBusinessId());
+        response.setCategoryId(course.getCategoryId());
+        response.setSubCategoryId(course.getSubCategoryId());
+        response.setInstructorId(course.getInstructorId());
+        response.setTitle(course.getTitle());
+        response.setSubtitle(course.getSubtitle());
+        response.setDescription(course.getDescription());
+        response.setLanguage(course.getLanguage());
+        response.setDifficultyLevel(course.getDifficultyLevel());
+        response.setThumbnailUrl(course.getThumbnailUrl());
+        response.setTrailerVideoUrl(course.getTrailerVideoUrl());
+        response.setPrice(course.getPrice());
+        response.setDiscountPrice(course.getDiscountPrice());
+        response.setCurrency(course.getCurrency());
+        response.setIsFree(course.getIsFree());
+        response.setRequirements(course.getRequirements());
+        response.setLearningOutcomes(course.getLearningOutcomes());
+        response.setStatus(course.getStatus());
+        response.setApprovedAt(course.getApprovedAt());
+        response.setApprovedBy(course.getApprovedBy());
+        response.setApprovalRemark(course.getApprovalRemark());
+        response.setTotalDurationMinutes(course.getTotalDurationMinutes());
+        return response;
+    }
+
+    private void updateEntity(Course course, CourseRequest request) {
+        course.setBusinessId(request.getBusinessId());
+        course.setCategoryId(request.getCategoryId());
+        course.setSubCategoryId(request.getSubCategoryId());
+        course.setInstructorId(request.getInstructorId());
+        course.setTitle(request.getTitle());
+        course.setSubtitle(request.getSubtitle());
+        course.setDescription(request.getDescription());
+        course.setLanguage(request.getLanguage());
+        course.setDifficultyLevel(request.getDifficultyLevel());
+        course.setThumbnailUrl(request.getThumbnailUrl());
+        course.setTrailerVideoUrl(request.getTrailerVideoUrl());
+        course.setPrice(request.getPrice());
+        course.setDiscountPrice(request.getDiscountPrice());
+        course.setCurrency(request.getCurrency());
+        course.setIsFree(request.getIsFree());
+        course.setRequirements(request.getRequirements());
+        course.setLearningOutcomes(request.getLearningOutcomes());
+        course.setStatus(request.getStatus());
+        course.setApprovedAt(Timestamp.from(Instant.now()));
+        course.setApprovedBy(request.getApprovedBy());
+        course.setApprovalRemark(request.getApprovalRemark());
+        course.setTotalDurationMinutes(request.getTotalDurationMinutes());
     }
 }

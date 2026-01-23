@@ -1,14 +1,12 @@
 package com.learning.payment.dto;
 
 import lombok.*;
-import java.math.BigDecimal;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class CreateOrderRequest {
-    private Long userId;
-    private BigDecimal totalAmount;
+    private String userId;
+    private Integer totalAmount; // Changed from BigDecimal to Integer
 }
-

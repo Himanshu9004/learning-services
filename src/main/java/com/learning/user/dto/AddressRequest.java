@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 public class AddressRequest {
     @NotNull
-    private Integer userId;
+    private String userId;
     @Size(max = 50)
     private String addressType;
     private Boolean isDefault;
