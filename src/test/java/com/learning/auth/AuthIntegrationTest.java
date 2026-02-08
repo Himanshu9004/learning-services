@@ -2,7 +2,6 @@ package com.learning.auth;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.learning.auth.model.auth.LoginResponse;
-import com.learning.common.domain.ApiResponse;
 import com.learning.auth.model.otp.VerifyOtpRequest;
 import com.learning.auth.service.AuthOtpService;
 import org.junit.jupiter.api.Test;
@@ -44,10 +43,7 @@ public class AuthIntegrationTest {
         // Arrange: mock OTP verify to return a LoginResponse with a token "test-token"
         LoginResponse lr = new LoginResponse();
         lr.setJwtToken("test-token");
-        ApiResponse<LoginResponse> resp = new ApiResponse<>();
-        resp.setResponsePayload(lr);
-        resp.setResultCode((byte)0);
-        when(otpService.verifyOTP(any(VerifyOtpRequest.class))).thenReturn(resp);
+        when(otpService.verifyOtp(any(VerifyOtpRequest.class))).thenReturn(lr);
 
         VerifyOtpRequest req = new VerifyOtpRequest();
         req.setPhoneNumber("9999999999");

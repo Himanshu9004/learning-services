@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: classpath:config-data.yml,state-city-data.yml
   datasource:
     url: jdbc:mysql://localhost:3306/edu_market_place?useSSL=false&serverTimezone=UTC
     username: root
@@ -28,9 +30,21 @@ spring:
     redis:
       host: localhost
       port: 6379
+  devtools:
+    restart:
+      enabled: false
 #  mongodb:
 #     uri: mongodb://localhost:27017/smartlearning
 
+aws:
+  s3:
+    bucket: edu-config-data
+    filePath: static-data/
+    fileUrlExpiry: 7
+    accessKey: AKIA2ELEWHV5NZJKQME7
+    secretKey: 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
+    fileUrl: https://edu-config-data.s3.ap-south-1.amazonaws.com/
+    bucketRegion: ap-south-1
 logging:
   level:
     root: INFO
@@ -42,8 +56,15 @@ logging:
       SQL: DEBUG
 security.jwt:
   secret: zXnW4jzxTGQ4bmyfaFz7KYtR1Yg11xeOG07IL9b228Y=
-  expiration: 3600000
+  expiration: 36000000
   header: AA_
   uri: /auth/login/*
   temp:
-    expiration: 120000
+    expiration: 1200000
+
+springdoc:
+  swagger-ui:
+    disable-swagger-default-url: false
+    operations-sorter: alpha
+  api-docs:
+        enabled: true

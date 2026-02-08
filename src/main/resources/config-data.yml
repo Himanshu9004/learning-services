@@ -1,0 +1,32 @@
+config.data:
+  user:
+    profileDataOptions:
+      - Qualification
+      - Designation
+      - Grade/Class
+      - Government Job Preparation
+      - Certification
+      - Experience
+      - Company Name
+    socialLinkOptions:
+      - LinkedIn
+      - GitHub
+      - Website
+      - Medium
+      - YouTube
+    topicOptions:
+      - Artificial Intelligence
+      - Machine Learning
+      - Data Science
+      - Web Development
+      - Mobile Development
+      - UI/UX Design
+      - Cloud Computing
+      - Cybersecurity
+      - DevOps
+      - Blockchain
+      - Digital Marketing
+      - Government Exam Preparation
+  static-data:
+    dummy-profile-image: https://edu-config-data.s3.ap-south-1.amazonaws.com/profile_images.png
+    learning-path-image: https://edu-config-data.s3.ap-south-1.amazonaws.com/edu-path.png

@@ -55,12 +55,12 @@ public class LessonService {
         lesson.setSectionId(request.getSectionId());
         lesson.setCourseId(request.getCourseId());
         lesson.setTitle(request.getTitle());
-        lesson.setLessonType(request.getLessonType());
+        lesson.setContentType(request.getContentType());
       //  lesson.setContent(request.getContent());
         lesson.setDurationSeconds(request.getDurationSeconds());
-        lesson.setStatus(request.getStatus());
+       /* lesson.setStatus(request.getStatus());
         lesson.setIsPreview(request.getIsPreview());
-        lesson.setIsActive(request.getIsActive());
+        lesson.setIsActive(request.getIsActive());*/
         return lesson;
     }
 
@@ -70,7 +70,7 @@ public class LessonService {
         response.setSectionId(lesson.getSectionId());
         response.setCourseId(lesson.getCourseId());
         response.setTitle(lesson.getTitle());
-        response.setLessonType(lesson.getLessonType());
+        response.setContentType(lesson.getContentType());
        // response.setContent(lesson.getContent());
         response.setDurationSeconds(lesson.getDurationSeconds());
         response.setStatus(lesson.getStatus());
@@ -83,11 +83,11 @@ public class LessonService {
         lesson.setSectionId(request.getSectionId());
         lesson.setCourseId(request.getCourseId());
         lesson.setTitle(request.getTitle());
-        lesson.setLessonType(request.getLessonType());
+        lesson.setContentType(request.getContentType());
       //  lesson.setContent(request.getContent());
         lesson.setDurationSeconds(request.getDurationSeconds());
-        lesson.setStatus(request.getStatus());
+        /*lesson.setStatus(request.getStatus());
         lesson.setIsPreview(request.getIsPreview());
-        lesson.setIsActive(request.getIsActive());
+        lesson.setIsActive(request.getIsActive());*/
     }
 }

@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS quizzes (
     show_answers_after_submit BOOLEAN DEFAULT TRUE, -- Immediate feedback?
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_quiz_instr FOREIGN KEY (instructor_id) REFERENCES users(user_id)
+    CONSTRAINT fk_quiz_instr FOREIGN KEY (instructor_id) REFERENCES user_login(user_id)
 );
 
 CREATE TABLE IF NOT EXISTS questions (
@@ -22,7 +22,6 @@ CREATE TABLE IF NOT EXISTS questions (
     sub_category_id INT,
     difficulty_level ENUM('EASY', 'MEDIUM', 'HARD') DEFAULT 'MEDIUM',
     topic_tag VARCHAR(100),
-
     -- Content
     question_type ENUM('MCQ', 'MSQ', 'TRUE_FALSE', 'SHORT_TEXT') NOT NULL DEFAULT 'MCQ',
     question_text TEXT NOT NULL,
@@ -45,8 +44,8 @@ CREATE TABLE IF NOT EXISTS questions (
     approved_by VARCHAR(100) NULL,
     approval_remark TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_ques_instr FOREIGN KEY (instructor_id) REFERENCES users(user_id),
-    CONSTRAINT fk_ques_approver FOREIGN KEY (approved_by) REFERENCES users(user_id)
+    CONSTRAINT fk_ques_instr FOREIGN KEY (instructor_id) REFERENCES user_login(user_id),
+    CONSTRAINT fk_ques_approver FOREIGN KEY (approved_by) REFERENCES user_login(user_id)
 );
 
 

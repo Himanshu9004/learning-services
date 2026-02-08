@@ -21,7 +21,7 @@ public class CustomAuthenticationProvider {
     Authentication authentication =
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(
-                    user.getMobile(), user.getMobile()));
+                    user.getPhoneNumber(), user.getPhoneNumber()));
 
     if (authentication.isAuthenticated()) {
       String token = jwtService.generateToken(user);

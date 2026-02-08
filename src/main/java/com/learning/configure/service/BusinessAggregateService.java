@@ -16,74 +16,72 @@ public class BusinessAggregateService {
         this.businessRepository = businessRepository;
     }
 
-    public List<BusinessFullResponse> getAllBusinessesFull() {
+    public List<Map<String, Object>> getAllBusinessesFull() {
         List<BusinessAggregatorView> rows = businessRepository.findAllBusinessCategorySubcategory();
 
-        Map<Integer, BusinessFullResponse> businessMap = assembleBusinessMap(rows);
+        Map<Integer, Map<String, Object>> businessMap = assembleBusinessMap(rows);
         return new ArrayList<>(businessMap.values());
     }
 
-    public BusinessFullResponse getBusinessFullByJoin(Integer businessId) {
+    public Map<String, Object> getBusinessFullByJoin(Integer businessId) {
         List<BusinessAggregatorView> rows = businessRepository.findBusinessCategorySubcategoryByBusinessId(businessId);
         if (rows == null || rows.isEmpty()) {
             return null; // caller should handle null -> 404
         }
 
-        Map<Integer, BusinessFullResponse> businessMap = assembleBusinessMap(rows);
+        Map<Integer, Map<String, Object>> businessMap = assembleBusinessMap(rows);
         return businessMap.get(businessId);
     }
 
     // Extracted helper: assemble a businessId -> BusinessFullResponse map from projection rows
-    private Map<Integer, BusinessFullResponse> assembleBusinessMap(List<BusinessAggregatorView> rows) {
-        Map<Integer, BusinessFullResponse> businessMap = new LinkedHashMap<>();
+    private Map<Integer, Map<String, Object>> assembleBusinessMap(List<BusinessAggregatorView> rows) {
+        Map<Integer, Map<String, Object>> businessMap = new LinkedHashMap<>();
         if (rows == null) return businessMap;
 
         for (BusinessAggregatorView r : rows) {
             Integer bId = r.getBusinessId();
-            BusinessFullResponse bFull = businessMap.computeIfAbsent(bId, id -> {
-                BusinessFullResponse bf = new BusinessFullResponse();
-                BusinessResponse br = new BusinessResponse();
-                br.setId(r.getBusinessId());
-                br.setName(r.getBusinessName());
-                br.setLabel(r.getBusinessLabel());
-                bf.setBusiness(br);
-                bf.setCategories(new ArrayList<>());
-                return bf;
+            Map<String, Object> bFull = businessMap.computeIfAbsent(bId, id -> {
+                Map<String, Object> businessData = new HashMap<>();
+                businessData.put("id", r.getBusinessId());
+                businessData.put("name", r.getBusinessName());
+                businessData.put("label", r.getBusinessLabel());
+                businessData.put("type", r.getBusinessType());
+                businessData.put("categories", new ArrayList<Map<String, Object>>());
+                return businessData;
             });
 
             // category
             Integer cId = r.getCategoryId();
             if (cId == null) continue;
 
-            Optional<CategoryWithSubcategoriesResponse> existingCat = bFull.getCategories().stream()
-                    .filter(cw -> cw.getCategory().getId().equals(cId)).findFirst();
-            CategoryWithSubcategoriesResponse cw = existingCat.orElseGet(() -> {
-                CategoryWithSubcategoriesResponse newCw = new CategoryWithSubcategoriesResponse();
-                CategoryResponse cr = new CategoryResponse();
-                cr.setId(r.getCategoryId());
-                cr.setBusinessId(r.getBusinessId());
-                cr.setName(r.getCategoryName());
-                cr.setLabel(r.getCategoryLabel());
-                newCw.setCategory(cr);
-                newCw.setSubCategories(new ArrayList<>());
-                bFull.getCategories().add(newCw);
+            List<Map<String, Object>> categories = (List<Map<String, Object>>) bFull.get("categories");
+            Optional<Map<String, Object>> existingCat = categories.stream()
+                    .filter(cw -> cw.get("id").equals(cId)).findFirst();
+            Map<String, Object> cw = existingCat.orElseGet(() -> {
+                Map<String, Object> newCw = new HashMap<>();
+                newCw.put("id", r.getCategoryId());
+                newCw.put("businessId", r.getBusinessId());
+                newCw.put("name", r.getCategoryName());
+                newCw.put("label", r.getCategoryLabel());
+                newCw.put("type", r.getCategoryType());
+                newCw.put("subCategories", new ArrayList<Map<String, Object>>());
+                categories.add(newCw);
                 return newCw;
             });
 
             // subcategory
             Integer sId = r.getSubCategoryId();
             if (sId != null) {
-                SubCategoryResponse sr = new SubCategoryResponse();
-                sr.setId(r.getSubCategoryId());
-                sr.setCategoryId(r.getCategoryId());
-                sr.setBusinessId(r.getBusinessId());
-                sr.setName(r.getSubCategoryName());
-                sr.setLabel(r.getSubCategoryLabel());
-                cw.getSubCategories().add(sr);
+                Map<String, Object> sr = new HashMap<>();
+                sr.put("id", r.getSubCategoryId());
+                sr.put("categoryId", r.getCategoryId());
+                sr.put("businessId", r.getBusinessId());
+                sr.put("name", r.getSubCategoryName());
+                sr.put("label", r.getSubCategoryLabel());
+                ((List<Map<String, Object>>) cw.get("subCategories")).add(sr);
             }
         }
 
         return businessMap;
     }
 }
-

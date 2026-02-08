@@ -2,7 +2,7 @@ package com.learning.user.service;
 
 import com.learning.user.dto.AddressRequest;
 import com.learning.user.dto.AddressResponse;
-import com.learning.user.entity.UserAddressEntity;
+import com.learning.user.entity.UserAddress;
 import com.learning.user.repository.UserAddressRepository;
 import com.learning.user.repository.UserProfileRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,9 +23,9 @@ public class UserAddressService {
 
     public AddressResponse createOrUpdateAddress(AddressRequest request) {
         validateUserProfile(request.getUserId());
-        UserAddressEntity entity = new UserAddressEntity();
+        UserAddress entity = new UserAddress();
         BeanUtils.copyProperties(request, entity);
-        UserAddressEntity savedEntity = addressRepository.save(entity);
+        UserAddress savedEntity = addressRepository.save(entity);
         AddressResponse response = new AddressResponse();
         BeanUtils.copyProperties(savedEntity, response);
         return response;
@@ -41,7 +41,7 @@ public class UserAddressService {
     }
 
     public void deleteAddress(Integer addressId) {
-        UserAddressEntity entity = addressRepository.findById(addressId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Address not found"));
+        UserAddress entity = addressRepository.findById(addressId).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Address not found"));
         validateUserProfile(entity.getUserId());
         addressRepository.deleteById(addressId);
     }

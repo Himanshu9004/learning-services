@@ -16,10 +16,11 @@ import java.util.stream.Collectors;
 @AllArgsConstructor
 public class UserAuth implements UserDetails {
   private String userId;
-  private String mobile;
+  private String phoneNumber;
   private String username;
+  private boolean whatsAppEnabled;
   private String email;
-  private String city;
+  private String userType;
   private List<GrantedAuthority> authorities;
 
   public Collection<? extends GrantedAuthority> getAuthorities() {
@@ -35,12 +36,12 @@ public class UserAuth implements UserDetails {
 
   @Override
   public String getPassword() {
-    return this.mobile;
+    return this.phoneNumber;
   }
 
   @Override
   public String getUsername() {
-    return this.userId;
+    return this.phoneNumber;
   }
 
   @Override

@@ -2,8 +2,12 @@ package com.learning.user.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.prefs.Preferences;
 
 @Data
 @NoArgsConstructor
@@ -26,23 +30,13 @@ public class LearnerProfile {
     @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(name = "profile_pic", length = 255)
-    private String profilePic;
-
-    @Column(length = 150)
-    private String headline;
-
-    @Column(name = "profile_type", columnDefinition = "ENUM('STUDENT', 'PROFESSIONAL', 'OTHER') DEFAULT 'STUDENT'")
-    private String profileType;
-
-    @Column(name = "profile_data", columnDefinition = "JSON")
-    private String profileData;
-
     @Column(name = "interests", columnDefinition = "JSON")
-    private String interests;
+    @JdbcTypeCode(SqlTypes.JSON)
+    private List<String> interests;
 
-    @Column(name = "preferred_lang", length = 10, nullable = false)
-    private String preferredLang = "en";
+    @Column(name = "lerner_level", columnDefinition = "JSON")
+    @JdbcTypeCode(SqlTypes.JSON)
+    private List<String> lernerLevel;
 
     @Column(name = "is_active")
     private Boolean isActive = true;

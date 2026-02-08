@@ -56,5 +56,8 @@ public class CategoryEntity {
     @Column(name = "updated_by", length = 100)
     private String updatedBy;
 
+    @Column(length = 50)
+    private String type;
+
     // Optionally map relation to Business if needed later
 }

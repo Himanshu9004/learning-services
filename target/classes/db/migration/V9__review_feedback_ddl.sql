@@ -41,5 +41,5 @@ CREATE TABLE IF NOT EXISTS instructor_feedback (
     sentiment ENUM('POSITIVE', 'NEUTRAL', 'NEGATIVE', 'CRITICAL') DEFAULT 'NEUTRAL',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_feedback_sub FOREIGN KEY (submission_id) REFERENCES content_submissions(id) ON DELETE CASCADE,
-    CONSTRAINT fk_feedback_instr FOREIGN KEY (instructor_id) REFERENCES users(user_id) ON DELETE CASCADE
+    CONSTRAINT fk_feedback_instr FOREIGN KEY (instructor_id) REFERENCES user_login(user_id) ON DELETE CASCADE
 );

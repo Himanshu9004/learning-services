@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS batch_instructors (
     is_visible BOOLEAN DEFAULT TRUE, -- Show on the sales page?
     CONSTRAINT uk_batch_instructor UNIQUE (batch_id, instructor_id),
     CONSTRAINT fk_bi_batch FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE,
-    CONSTRAINT fk_bi_user FOREIGN KEY (instructor_id) REFERENCES users(user_id) ON DELETE CASCADE
+    CONSTRAINT fk_bi_user FOREIGN KEY (instructor_id) REFERENCES user_login(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS learner_enrollments (
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS learner_enrollments (
     CONSTRAINT fk_enr_learner FOREIGN KEY (learner_id) REFERENCES learner_profiles(id) ON DELETE CASCADE,
     CONSTRAINT fk_enr_course FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE,
     CONSTRAINT fk_enr_batch FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE,
-    CONSTRAINT fk_enr_instr FOREIGN KEY (instructor_id) REFERENCES users(user_id) ON DELETE CASCADE
+    CONSTRAINT fk_enr_instr FOREIGN KEY (instructor_id) REFERENCES user_login(user_id) ON DELETE CASCADE
 );
 
 
@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS session_recordings (
     -- Constraints
     CONSTRAINT fk_rec_batch FOREIGN KEY (batch_id) REFERENCES batches(id) ON DELETE CASCADE,
     CONSTRAINT fk_rec_enrollment FOREIGN KEY (enrollment_id) REFERENCES learner_enrollments(id) ON DELETE CASCADE,
-    CONSTRAINT fk_rec_instructor FOREIGN KEY (instructor_id) REFERENCES users(user_id) ON DELETE CASCADE
+    CONSTRAINT fk_rec_instructor FOREIGN KEY (instructor_id) REFERENCES user_login(user_id) ON DELETE CASCADE
 );
 
 -- Index 1: "Show all recordings for Batch A"

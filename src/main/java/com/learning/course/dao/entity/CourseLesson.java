@@ -1,13 +1,17 @@
 package com.learning.course.dao.entity;
 
-import com.learning.common.converter.VideoDataJsonConverter;
 import com.learning.common.domain.VideoData;
-import com.learning.common.constants.CourseEnums.LessonType;
+import com.learning.common.constants.CourseEnums.ContentType;
 import com.learning.common.constants.CourseEnums.Status;
 import jakarta.persistence.*;
 import lombok.Data;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.type.SqlTypes;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @Entity
@@ -22,16 +26,19 @@ public class CourseLesson {
     private String title;
 
     @Enumerated(EnumType.STRING)
-    private LessonType lessonType;
+    private ContentType contentType;
 
-    @Convert(converter = VideoDataJsonConverter.class)
-    private VideoData videoData;
+    @Column(name = "full_video", columnDefinition = "JSON")
+    @JdbcTypeCode(SqlTypes.JSON)
+    private VideoData fullVideo;
 
     private String documentUrl;
 
     private String contentText;
 
     private Integer durationSeconds;
+
+    private Integer quizId;
 
     @Enumerated(EnumType.STRING)
     private Status status;
@@ -42,6 +49,8 @@ public class CourseLesson {
     private Boolean isPreview;
     private Integer sortOrder;
     private Boolean isActive;
-
-    private Timestamp createdAt;
+    @CreationTimestamp
+    private LocalDateTime createdAt;
+    @UpdateTimestamp
+    private LocalDateTime updatedAt;
 }

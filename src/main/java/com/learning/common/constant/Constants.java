@@ -11,6 +11,7 @@ public class Constants {
     public static final String COUNTRY = "country";
     public static final String CITY = "city";
     public static final String EMAIL = "email";
+    public static final String USER_TYPE = "userType";
 
     public static final String API_ACCESS_KEY = "x-api-key";
     public static final String ACCESS_TOKEN = "access-token";

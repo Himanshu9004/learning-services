@@ -19,8 +19,12 @@ public class UserRequest {
 
     @NotBlank(message = "mobile is required")
     @Pattern(regexp = "^[0-9]{7,15}$", message = "mobile must be digits (7-15)")
-    private String mobile;
+    private String phoneNumber;
 
     @Email(message = "invalid email")
     private String email;
+
+    private String userType;
+
+    private Boolean whatsAppEnabled;
 }

@@ -1,46 +1,46 @@
 INSERT INTO businesses
-(name, label, image_url, description, created_by,updated_by)
+(name, label, type, image_url, description, created_by, updated_by)
 VALUES
--- 1. Academic
-('GLOBAL_ACADEMY_HUB', 'Academic', 'https://cdn.example.com/edu-hub.jpg', 'Premium education and certification courses.', 'system_admin','system_admin'),
+-- 1. Academic (Type: EDUCATION)
+('GLOBAL_ACADEMY_HUB', 'Academic', 'EDUCATION', 'https://cdn.example.com/edu-hub.jpg', 'Premium education and certification courses.', 'system_admin', 'system_admin'),
 
--- 2. Technology
-('NEXUS_TECH_SOLUTIONS', 'Technology', 'https://cdn.example.com/nexus-tech.jpg', 'Enterprise software and cloud infrastructure.', 'system_admin','system_admin'),
+-- 2. Technology (Type: EDUCATION)
+('NEXUS_TECH_SOLUTIONS', 'Technology', 'EDUCATION', 'https://cdn.example.com/nexus-tech.jpg', 'Enterprise software and cloud infrastructure.', 'system_admin', 'system_admin'),
 
--- 3. Finance
-('PRIME_CAPITAL_FINANCE', 'Finance', 'https://cdn.example.com/prime-fin.jpg', 'Investment banking and wealth management.', 'system_admin','system_admin'),
+-- 3. Finance (Type: EDUCATION)
+('PRIME_CAPITAL_FINANCE', 'Finance', 'EDUCATION', 'https://cdn.example.com/prime-fin.jpg', 'Investment banking and wealth management.', 'system_admin', 'system_admin'),
 
--- 4. Job
-('ELITE_CAREER_SEARCH', 'Job', 'https://cdn.example.com/elite-jobs.jpg', 'Recruitment portal for top-tier executives.', 'system_admin','system_admin'),
+-- 4. Job (Type: JOB_PORTAL)
+('ELITE_CAREER_SEARCH', 'Job', 'JOB_PORTAL', 'https://cdn.example.com/elite-jobs.jpg', 'Recruitment portal for top-tier executives.', 'system_admin', 'system_admin'),
 
--- 5. Consultancy
-('STRATEGIX_CONSULTING_GROUP', 'Consultancy', 'https://cdn.example.com/strategix.jpg', 'Business strategy and operational efficiency consulting.', 'system_admin','system_admin');
+-- 5. Consultancy (Type: CONSULTANCY)
+('STRATEGIX_CONSULTING_GROUP', 'Consultancy', 'CONSULTANCY', 'https://cdn.example.com/strategix.jpg', 'Business strategy and operational efficiency consulting.', 'system_admin', 'system_admin');
 
 
 
-INSERT INTO categories (id, business_id, name, label, description, region, created_by, updated_by) VALUES
+INSERT INTO categories (id, business_id, name, label, type, description, region, created_by, updated_by) VALUES
 -- Business 1: GLOBAL_ACADEMY_HUB
-(1, 1, 'K12_EDUCATION', 'K-12 Education', 'School curriculum (CBSE/ICSE)', 'IND', 'system_admin', 'system_admin'),
-(2, 1, 'UNIVERSITY_COURSES', 'University Subjects', 'Engineering and Arts streams', 'IND', 'system_admin', 'system_admin'),
+(1, 1, 'K12_EDUCATION', 'K-12 Education', 'ACADEMIC', 'School curriculum (CBSE/ICSE)', 'IND', 'system_admin', 'system_admin'),
+(2, 1, 'UNIVERSITY_COURSES', 'University Subjects', 'ACADEMIC', 'Engineering and Arts streams', 'IND', 'system_admin', 'system_admin'),
 
 -- Business 2: NEXUS_TECH_SOLUTIONS
-(3, 2, 'SOFTWARE_DEVELOPMENT', 'Software Development', 'Core programming skills', 'IND', 'system_admin', 'system_admin'),
-(4, 2, 'CLOUD_COMPUTING', 'Cloud & DevOps', 'Infrastructure and deployment', 'IND', 'system_admin', 'system_admin'),
+(3, 2, 'SOFTWARE_DEVELOPMENT', 'Software Development', 'TECHNICAL', 'Core programming skills', 'IND', 'system_admin', 'system_admin'),
+(4, 2, 'CLOUD_COMPUTING', 'Cloud & DevOps', 'TECHNICAL', 'Infrastructure and deployment', 'IND', 'system_admin', 'system_admin'),
 
 -- Business 3: PRIME_CAPITAL_FINANCE
-(5, 3, 'INVESTMENT_BANKING', 'Investment Banking', 'Corporate finance and valuation', 'IND', 'system_admin', 'system_admin'),
-(6, 3, 'PERSONAL_FINANCE', 'Personal Finance', 'Savings and tax planning', 'IND', 'system_admin', 'system_admin'),
+(5, 3, 'INVESTMENT_BANKING', 'Investment Banking', 'FINANCE', 'Corporate finance and valuation', 'IND', 'system_admin', 'system_admin'),
+(6, 3, 'PERSONAL_FINANCE', 'Personal Finance', 'FINANCE', 'Savings and tax planning', 'IND', 'system_admin', 'system_admin'),
 
 -- Business 4: ELITE_CAREER_SEARCH
-(7, 4, 'INTERVIEW_PREP', 'Interview Preparation', 'Placement training', 'IND', 'system_admin', 'system_admin'),
-(8, 4, 'PROFESSIONAL_SKILLS', 'Professional Skills', 'Corporate readiness', 'IND', 'system_admin', 'system_admin'),
+(7, 4, 'INTERVIEW_PREP', 'Interview Preparation', 'CAREER', 'Placement training', 'IND', 'system_admin', 'system_admin'),
+(8, 4, 'PROFESSIONAL_SKILLS', 'Professional Skills', 'CAREER', 'Corporate readiness', 'IND', 'system_admin', 'system_admin'),
 
 -- Business 5: STRATEGIX_CONSULTING_GROUP
-(9, 5, 'BUSINESS_STRATEGY', 'Business Strategy', 'MBA and Executive education', 'IND', 'system_admin', 'system_admin'),
-(10, 5, 'STARTUP_GROWTH', 'Startup Growth', 'Entrepreneurship modules', 'IND', 'system_admin', 'system_admin');
+(9, 5, 'BUSINESS_STRATEGY', 'Business Strategy', 'MANAGEMENT', 'MBA and Executive education', 'IND', 'system_admin', 'system_admin'),
+(10, 5, 'STARTUP_GROWTH', 'Startup Growth', 'MANAGEMENT', 'Entrepreneurship modules', 'IND', 'system_admin', 'system_admin');
+
 
 INSERT INTO sub_categories (category_id, business_id, name, label, description, region, created_by, updated_by) VALUES
-
 -- Cat 1: K12_EDUCATION
 (1, 1, 'MATHEMATICS', 'Mathematics', 'NCERT Math syllabus', 'IND', 'system_admin', 'system_admin'),
 (1, 1, 'PHYSICS', 'Physics', 'Core Physics concepts', 'IND', 'system_admin', 'system_admin'),

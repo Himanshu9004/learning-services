@@ -6,5 +6,6 @@ import lombok.Data;
 public class VideoData {
     private String url;
     private String thumbnailUrl;
-    private String mimeType;
+    //private String mimeType;
+    private String provider;
 }

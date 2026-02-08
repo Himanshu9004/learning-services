@@ -6,8 +6,8 @@ public class CourseEnums {
         DRAFT, PENDING_REVIEW, PUBLISHED, REJECTED, ARCHIVED
     }
 
-    public enum LessonType {
-        VIDEO, DOCUMENT, QUIZ, IFRAME
+    public enum ContentType {
+        VIDEO, DOCUMENT, QUIZ, ASSIGNMENT
     }
     public enum DifficultyLevel {
         BEGINNER, INTERMEDIATE, ADVANCED, ALL_LEVELS

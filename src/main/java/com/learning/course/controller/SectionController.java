@@ -5,6 +5,7 @@ import com.learning.course.dto.SectionResponse;
 import com.learning.course.service.SectionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,42 +15,34 @@ import java.util.List;
 
 @Tag(name = "Section API", description = "API for managing sections")
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/sections")
 public class SectionController {
 
     private final SectionService sectionService;
 
-    @Autowired
-    public SectionController(SectionService sectionService) {
-        this.sectionService = sectionService;
-    }
-
     @Operation(summary = "Create a new section")
     @PostMapping
-    public ResponseEntity<SectionResponse> createSection(@RequestBody SectionRequest sectionRequest) {
-        SectionResponse createdSection = sectionService.createSection(sectionRequest);
-        return new ResponseEntity<>(createdSection, HttpStatus.CREATED);
+    public SectionResponse createSection(@RequestBody SectionRequest sectionRequest) {
+        return sectionService.createSection(sectionRequest);
     }
 
     @Operation(summary = "Get all sections")
     @GetMapping
-    public ResponseEntity<List<SectionResponse>> getAllSections() {
-        List<SectionResponse> sections = sectionService.getAllSections();
-        return new ResponseEntity<>(sections, HttpStatus.OK);
+    public List<SectionResponse> getAllSections() {
+        return sectionService.getAllSections();
     }
 
     @Operation(summary = "Get a section by ID")
     @GetMapping("/{id}")
-    public ResponseEntity<SectionResponse> getSectionById(@PathVariable Integer id) {
-        SectionResponse section = sectionService.getSectionById(id);
-        return new ResponseEntity<>(section, HttpStatus.OK);
+    public SectionResponse getSectionById(@PathVariable Integer id) {
+        return sectionService.getSectionById(id);
     }
 
     @Operation(summary = "Update a section")
     @PutMapping("/{id}")
-    public ResponseEntity<SectionResponse> updateSection(@PathVariable Integer id, @RequestBody SectionRequest sectionRequest) {
-        SectionResponse updatedSection = sectionService.updateSection(id, sectionRequest);
-        return new ResponseEntity<>(updatedSection, HttpStatus.OK);
+    public SectionResponse updateSection(@PathVariable Integer id, @RequestBody SectionRequest sectionRequest) {
+        return sectionService.updateSection(id, sectionRequest);
     }
 
     @Operation(summary = "Delete a section")

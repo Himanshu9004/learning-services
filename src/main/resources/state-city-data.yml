@@ -1,0 +1,130 @@
+state-city:
+  - name: Andhra Pradesh
+    cities:
+      - Visakhapatnam
+      - Vijayawada
+      - Guntur
+      - Nellore
+      - Kurnool
+      - Rajahmundry
+      - Kakinada
+      - Tirupati
+      - Anantapur
+      - Kadapa
+
+  - name: Maharashtra
+    cities:
+      - Mumbai
+      - Pune
+      - Nagpur
+      - Thane
+      - Nashik
+      - Aurangabad
+      - Solapur
+      - Amravati
+      - Kolhapur
+      - Akola
+
+  - name: Karnataka
+    cities:
+      - Bengaluru
+      - Mysuru
+      - Mangaluru
+      - Hubballi
+      - Belagavi
+      - Kalaburagi
+      - Davanagere
+      - Ballari
+      - Tumakuru
+      - Shivamogga
+
+  - name: Tamil Nadu
+    cities:
+      - Chennai
+      - Coimbatore
+      - Madurai
+      - Tiruchirappalli
+      - Salem
+      - Tiruppur
+      - Erode
+      - Vellore
+      - Thoothukudi
+      - Nagercoil
+
+  - name: Uttar Pradesh
+    cities:
+      - Lucknow
+      - Kanpur
+      - Ghaziabad
+      - Agra
+      - Varanasi
+      - Meerut
+      - Prayagraj
+      - Bareilly
+      - Aligarh
+      - Moradabad
+
+  - name: Gujarat
+    cities:
+      - Ahmedabad
+      - Surat
+      - Vadodara
+      - Rajkot
+      - Bhavnagar
+      - Jamnagar
+      - Junagadh
+      - Gandhinagar
+      - Nadiad
+      - Morbi
+
+  - name: West Bengal
+    cities:
+      - Kolkata
+      - Asansol
+      - Siliguri
+      - Durgapur
+      - Bardhaman
+      - Malda
+      - Kharagpur
+      - Haldia
+      - Baharampur
+      - Jalpaiguri
+
+  - name: Rajasthan
+    cities:
+      - Jaipur
+      - Jodhpur
+      - Kota
+      - Bikaner
+      - Ajmer
+      - Udaipur
+      - Bhilwara
+      - Alwar
+      - Bharatpur
+      - Sikar
+
+  - name: Madhya Pradesh
+    cities:
+      - Indore
+      - Bhopal
+      - Jabalpur
+      - Gwalior
+      - Ujjain
+      - Sagar
+      - Ratlam
+      - Rewa
+      - Satna
+      - Dewas
+
+  - name: Bihar
+    cities:
+      - Patna
+      - Gaya
+      - Bhagalpur
+      - Muzaffarpur
+      - Purnia
+      - Darbhanga
+      - Begusarai
+      - Katihar
+      - Munger
+      - Chhapra

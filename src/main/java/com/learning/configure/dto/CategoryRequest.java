@@ -13,4 +13,5 @@ public class CategoryRequest {
     private Boolean isActive;
     private Integer displayOrder;
     private String region;
+    private String type;
 }

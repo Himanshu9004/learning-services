@@ -14,9 +14,4 @@ public class SubCategoryResponse {
     private String imageUrl;
     private String description;
     private String lang;
-    private Boolean isActive;
-    private Integer displayOrder;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
-    private String region;
 }

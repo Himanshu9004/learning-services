@@ -26,9 +26,8 @@ public class CourseController {
 
     @Operation(summary = "Create a new course")
     @PostMapping
-    public ResponseEntity<CourseResponse> createCourse(@RequestBody CourseRequest courseRequest) {
-        CourseResponse createdCourse = courseService.createCourse(courseRequest);
-        return new ResponseEntity<>(createdCourse, HttpStatus.CREATED);
+    public CourseResponse createCourse(@RequestBody CourseRequest courseRequest) {
+        return courseService.createCourse(courseRequest);
     }
 
     @Operation(summary = "Get course by ID")

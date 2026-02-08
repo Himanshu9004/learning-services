@@ -11,5 +11,5 @@ public class BusinessRequest {
     private Boolean isActive;
     private String lang;
     private String region;
+    private String type;
 }
-

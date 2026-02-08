@@ -1,17 +1,25 @@
-
 CREATE TABLE IF NOT EXISTS user_profile (
     user_id VARCHAR(100) PRIMARY KEY, -- One-to-One relationship
     first_name VARCHAR(100),
     last_name VARCHAR(100),
-    display_name VARCHAR(100), -- e.g., "Tutor John"
+    username VARCHAR(200),
+    email VARCHAR(100),
     profile_pic TEXT,
-    bio TEXT,
-    params JSON,
+    headline VARCHAR(150),
+    biography TEXT,
+    lang VARCHAR(50),
+    -- IF STUDENT:      {"grade": "10", "board": "CBSE", "school": "DPS"}
+    -- IF PROFESSIONAL: {"designation": "Manager", "company": "TechCorp", "industry": "IT","qualifications": ["MBA", "PMP"]}
+    profile_data JSON,
+    areas_of_interest JSON,
+     -- Example: {"linkedin": "https://linkedin.com/in/username", "github": "
+    social_links  JSON,
     city VARCHAR(100),
     state VARCHAR(100),
-    country VARCHAR(100) DEFAULT 'India',
+    country VARCHAR(100) DEFAULT 'IN',
+    is_active BOOLEAN DEFAULT TRUE,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_profile_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+    CONSTRAINT fk_profile_user FOREIGN KEY (user_id) REFERENCES user_login(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE IF NOT EXISTS user_addresses (
@@ -28,6 +36,6 @@ CREATE TABLE IF NOT EXISTS user_addresses (
     country VARCHAR(100) DEFAULT 'India',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    CONSTRAINT fk_address_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    CONSTRAINT fk_address_user FOREIGN KEY (user_id) REFERENCES user_login(user_id) ON DELETE CASCADE,
     INDEX idx_user_address (user_id)
 );

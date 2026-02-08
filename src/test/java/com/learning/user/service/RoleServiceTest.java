@@ -25,7 +25,7 @@ public class RoleServiceTest {
     @Test
     void assignRole_userNotFoundThrows() {
         UserLoginRepository userRepository = mock(UserLoginRepository.class);
-        when(userRepository.existsById(1L)).thenReturn(false);
+        when(userRepository.existsById(1)).thenReturn(false);
         assertThrows(RuntimeException.class, () -> roleService.assignRole("2345", null));
     }
 }

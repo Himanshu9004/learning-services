@@ -2,7 +2,7 @@ package com.learning.user.service;
 
 import com.learning.user.dto.InstructorPriceRequest;
 import com.learning.user.dto.InstructorRateResponse;
-import com.learning.user.entity.InstructorPriceEntity;
+import com.learning.user.entity.InstructorPrice;
 import com.learning.user.repository.InstructorPriceRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,13 +19,13 @@ public class InstructorPriceService {
     private InstructorPriceRepository repository;
 
     public InstructorRateResponse createRate(InstructorPriceRequest request) {
-        InstructorPriceEntity entity = toEntity(request);
+        InstructorPrice entity = toEntity(request);
         repository.save(entity);
         return toResponse(entity);
     }
 
     public InstructorRateResponse updateRate(Long id, InstructorPriceRequest request) {
-        InstructorPriceEntity entity = repository.findById(id)
+        InstructorPrice entity = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rate not found"));
         updateEntity(entity, request);
         repository.save(entity);
@@ -33,7 +33,7 @@ public class InstructorPriceService {
     }
 
     public InstructorRateResponse getRate(Long id) {
-        InstructorPriceEntity entity = repository.findById(id)
+        InstructorPrice entity = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rate not found"));
         return toResponse(entity);
     }
@@ -43,13 +43,13 @@ public class InstructorPriceService {
     }
 
     public void deleteRate(Long id) {
-        InstructorPriceEntity entity = repository.findById(id)
+        InstructorPrice entity = repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Rate not found"));
         repository.delete(entity);
     }
 
-    private InstructorPriceEntity toEntity(InstructorPriceRequest request) {
-        InstructorPriceEntity entity = new InstructorPriceEntity();
+    private InstructorPrice toEntity(InstructorPriceRequest request) {
+        InstructorPrice entity = new InstructorPrice();
         entity.setUserId(request.getUserId());
         entity.setSubCategoryId(request.getSubCategoryId());
         entity.setHourlyRate(request.getHourlyRate());
@@ -60,7 +60,7 @@ public class InstructorPriceService {
         return entity;
     }
 
-    private void updateEntity(InstructorPriceEntity entity, InstructorPriceRequest request) {
+    private void updateEntity(InstructorPrice entity, InstructorPriceRequest request) {
         if (request.getSubCategoryId() != null) entity.setSubCategoryId(request.getSubCategoryId());
         if (request.getHourlyRate() != null) entity.setHourlyRate(request.getHourlyRate());
         if (request.getCurrency() != null) entity.setCurrency(request.getCurrency());
@@ -69,7 +69,7 @@ public class InstructorPriceService {
         if (request.getIsActive() != null) entity.setIsActive(request.getIsActive());
     }
 
-    private InstructorRateResponse toResponse(InstructorPriceEntity entity) {
+    private InstructorRateResponse toResponse(InstructorPrice entity) {
         InstructorRateResponse response = new InstructorRateResponse();
         response.setId(entity.getId());
         response.setUserId(entity.getUserId());

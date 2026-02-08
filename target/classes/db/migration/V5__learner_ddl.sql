@@ -1,28 +1,19 @@
 CREATE TABLE IF NOT EXISTS learner_profiles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id VARCHAR(100) NOT NULL,  -- The "Parent" Account (Login ID)
-    -- Identity
-    profile_tag VARCHAR(100) NOT NULL,
+    -- Example: ["Easy", "Medium"]
+    lerner_level JSON,
     name VARCHAR(100) NOT NULL,
     profile_pic VARCHAR(255),  -- e.g., "avatar_robot.png" or "avatar_princess.png"
-    -- Academic Context (Crucial for filtering content)
-    headline VARCHAR(150),
-   -- Profile Logic
-    profile_type ENUM('STUDENT', 'PROFESSIONAL', 'OTHER') DEFAULT 'STUDENT',
-    -- Dynamic Attributes (The Magic Column)
-    -- IF STUDENT:      {"grade": "10", "board": "CBSE", "school": "DPS"}
-    -- IF PROFESSIONAL: {"designation": "Manager", "company": "TechCorp", "industry": "IT"}
-    profile_data JSON,
     -- Preferences
-    interests JSON,           -- e.g., ["Data Science", "Piano"]
-    -- Preferences
-    preferred_lang VARCHAR(10) DEFAULT 'en',
+    interests JSON,
+    profile_tag VARCHAR(100),
     -- Status
     is_active BOOLEAN DEFAULT TRUE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     -- Foreign Keys
-    CONSTRAINT fk_learner_owner FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+    CONSTRAINT fk_learner_owner FOREIGN KEY (user_id) REFERENCES user_login(user_id) ON DELETE CASCADE
 );
 
 

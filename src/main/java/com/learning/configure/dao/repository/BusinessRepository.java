@@ -11,16 +11,16 @@ import java.util.List;
 @Repository
 public interface BusinessRepository extends JpaRepository<BusinessEntity, Integer> {
 
-    @Query("SELECT b.id as businessId, b.name as businessName, b.label as businessLabel, " +
-            "c.id as categoryId, c.name as categoryName, c.label as categoryLabel, " +
+    @Query("SELECT b.id as businessId, b.name as businessName, b.label as businessLabel, b.type as businessType, " +
+            "c.id as categoryId, c.name as categoryName, c.label as categoryLabel, c.type as categoryType, " +
             "s.id as subCategoryId, s.name as subCategoryName, s.label as subCategoryLabel " +
             "FROM CategoryEntity c JOIN BusinessEntity b ON c.businessId = b.id " +
             "LEFT JOIN SubCategoryEntity s ON s.categoryId = c.id " +
             "WHERE b.isActive = true")
     List<BusinessAggregatorView> findAllBusinessCategorySubcategory();
 
-    @Query("SELECT b.id as businessId, b.name as businessName, b.label as businessLabel, " +
-            "c.id as categoryId, c.name as categoryName, c.label as categoryLabel, " +
+    @Query("SELECT b.id as businessId, b.name as businessName, b.label as businessLabel, b.type as businessType, " +
+            "c.id as categoryId, c.name as categoryName, c.label as categoryLabel, c.type as categoryType, " +
             "s.id as subCategoryId, s.name as subCategoryName, s.label as subCategoryLabel " +
             "FROM CategoryEntity c JOIN BusinessEntity b ON c.businessId = b.id " +
             "LEFT JOIN SubCategoryEntity s ON s.categoryId = c.id " +

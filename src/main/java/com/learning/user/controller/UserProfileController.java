@@ -1,7 +1,7 @@
 package com.learning.user.controller;
 
-import com.learning.user.dto.ProfileRequest;
-import com.learning.user.dto.ProfileResponse;
+import com.learning.user.dto.UserProfileRequest;
+import com.learning.user.dto.UserProfileResponse;
 import com.learning.user.service.UserProfileService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,14 +19,21 @@ public class UserProfileController {
 
     @Operation(summary = "Create or update a user profile")
     @PostMapping
-    public ResponseEntity<ProfileResponse> createOrUpdateProfile(@RequestBody ProfileRequest request) {
-        return ResponseEntity.ok(userProfileService.createOrUpdateProfile(request));
+    //todo email -. emailId
+    public UserProfileResponse createOrUpdateProfile(@RequestBody UserProfileRequest request) throws Exception {
+        return userProfileService.createOrUpdateProfile(request);
     }
 
     @Operation(summary = "Get a user profile by user ID")
     @GetMapping("/{userId}")
-    public ResponseEntity<ProfileResponse> getProfile(@PathVariable String userId) {
-        return ResponseEntity.ok(userProfileService.getProfile(userId));
+    public UserProfileResponse getProfile(@PathVariable String userId) throws Exception {
+        return userProfileService.getProfile(userId);
+    }
+
+    @Operation(summary = "update user profile pic by user ID")
+    @PutMapping("/{userId}/profile-pic")
+    public ResponseEntity<String> updateProfilePic(@PathVariable String userId,String filePath) throws Exception {
+        return ResponseEntity.ok(userProfileService.updateProfilePic(userId, filePath));
     }
 
     @Operation(summary = "Delete a user profile by user ID")

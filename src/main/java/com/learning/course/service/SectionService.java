@@ -56,9 +56,9 @@ public class SectionService {
         section.setCourseId(request.getCourseId());
         section.setTitle(request.getTitle());
         section.setDescription(request.getDescription());
-        section.setSortOrder(request.getSortOrder());
+    /*    section.setSortOrder(request.getSortOrder());
         section.setStatus(request.getStatus());
-        section.setIsActive(request.getIsActive());
+        section.setIsActive(request.getIsActive());*/
         return section;
     }
 

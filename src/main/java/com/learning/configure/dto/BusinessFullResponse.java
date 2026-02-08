@@ -2,11 +2,9 @@ package com.learning.configure.dto;
 
 import lombok.Data;
 
-import java.util.List;
+import java.util.Map;
 
 @Data
 public class BusinessFullResponse {
-    private BusinessResponse business;
-    private List<CategoryWithSubcategoriesResponse> categories;
+    private Map<String, Object> business;
 }
-

@@ -25,7 +25,7 @@ public class JwtService {
   @Value("${security.jwt.expiration}")
   private long JWT_EXPIRATION;
 
-  public String extractUsername(String token) {
+  public String extractPhoneNumber(String token) {
     return extractClaim(token, Claims::getSubject);
   }
 
@@ -46,20 +46,20 @@ public class JwtService {
     return extractExpiration(token).before(new Date());
   }
 
-  public Boolean validateToken(String token, String username) {
-    final String extractedUsername = extractUsername(token);
-    return (extractedUsername.equals(username) && !isTokenExpired(token));
+  public Boolean validateToken(String token, String phoneNUmber) {
+    final String extractedPhoneNumber = extractPhoneNumber(token);
+    return (extractedPhoneNumber.equals(phoneNUmber) && !isTokenExpired(token));
   }
 
   public String generateToken(final UserAuth user) {
     Map<String, Object> claims = prepareClaims(user);
-    return createToken(claims, user.getUsername());
+    return createToken(claims, user.getPhoneNumber());
   }
 
-  private String createToken(Map<String, Object> claims, String username) {
+  private String createToken(Map<String, Object> claims, String phoneNUmber) {
     return Jwts.builder()
         .setClaims(claims)
-        .setSubject(username)
+        .setSubject(phoneNUmber)
         .setIssuedAt(new Date(System.currentTimeMillis()))
         .setExpiration(new Date(System.currentTimeMillis() + JWT_EXPIRATION))
         .signWith(getSignKey(), SignatureAlgorithm.HS256)
@@ -71,7 +71,8 @@ public class JwtService {
   private Key getSignKey() {
     byte[] keyBytes = Decoders.BASE64.decode(SECRET);
     if (keyBytes.length < 32) {
-      throw new IllegalArgumentException("JWT secret key must be at least 256 bits (32 bytes) for HS256. Please provide a longer base64-encoded key.");
+      throw new IllegalArgumentException(
+          "JWT secret key must be at least 256 bits (32 bytes) for HS256. Please provide a longer base64-encoded key.");
     }
     return Keys.hmacShaKeyFor(keyBytes);
   }
@@ -79,8 +80,9 @@ public class JwtService {
   private static Map<String, Object> prepareClaims(UserAuth user) {
     final Map<String, Object> claims = new HashMap<>();
     claims.put(Constants.USER_ID, user.getUserId());
-    claims.put(Constants.PHONE_NUMBER, user.getMobile());
+    claims.put(Constants.PHONE_NUMBER, user.getPhoneNumber());
     claims.put(Constants.EMAIL, user.getEmail());
+    claims.put(Constants.USER_TYPE, user.getUserType());
     return claims;
   }
 }

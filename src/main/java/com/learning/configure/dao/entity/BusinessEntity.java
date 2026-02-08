@@ -1,4 +1,3 @@
-// ...existing code...
 package com.learning.configure.dao.entity;
 
 import jakarta.persistence.*;
@@ -39,6 +38,9 @@ public class BusinessEntity {
     @Column(length = 100)
     private String region;
 
+    @Column(length = 50)
+    private String type;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
@@ -51,4 +53,3 @@ public class BusinessEntity {
     @Column(name = "updated_by", length = 100)
     private String updatedBy;
 }
-// ...existing code...

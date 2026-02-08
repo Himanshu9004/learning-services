@@ -1,19 +1,16 @@
 package com.learning.course.dto;
 
 import com.learning.common.domain.VideoData;
-import com.learning.common.constants.CourseEnums.LessonType;
-import com.learning.common.constants.CourseEnums.Status;
+import com.learning.common.constants.CourseEnums.ContentType;
 import lombok.Data;
 
 @Data
 public class LessonRequest {
-    private Integer sectionId;
     private Integer courseId;
+    private Integer sectionId;
+    private Integer quizId;
     private String title;
-    private LessonType lessonType;
-    private VideoData videoData;
+    private ContentType contentType;
+    private VideoData fullVideo;
     private Integer durationSeconds;
-    private Status status;
-    private Boolean isPreview;
-    private Boolean isActive;
 }

@@ -1,6 +1,5 @@
 package com.learning.auth.model.auth;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -26,8 +25,7 @@ public class LoginResponse {
 
 	private String jwtToken;
 
-	private UserAuth user;
+	private AuthData user;
 
-	@JsonProperty("access-token")
-	private String token;
+	private String authToken;
 }

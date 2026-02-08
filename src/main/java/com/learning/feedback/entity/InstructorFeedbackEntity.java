@@ -2,10 +2,11 @@ package com.learning.feedback.entity;
 
 import com.learning.common.Feedback;
 import com.learning.common.constants.FeedbackEnum.Sentiment;
-import com.learning.common.converter.FeedbackConverter;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.sql.Timestamp;
 
@@ -42,9 +43,8 @@ public class InstructorFeedbackEntity {
     @Column(name = "sentiment", columnDefinition = "ENUM('POSITIVE', 'NEUTRAL', 'NEGATIVE', 'CRITICAL') DEFAULT 'NEUTRAL'")
     private Sentiment sentiment;
 
-    @Convert(converter = FeedbackConverter.class)
-    @Lob
     @Column(name = "feedback", columnDefinition = "JSON")
+    @JdbcTypeCode(SqlTypes.JSON)
     private Feedback feedback;
 
     @Column(name = "created_at", updatable = false)

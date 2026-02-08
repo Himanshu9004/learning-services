@@ -12,8 +12,5 @@ public class SubCategoryDetailResponse {
     private String label;
     private String description;
     private String params;
-    private Boolean isActive;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
 }
 
