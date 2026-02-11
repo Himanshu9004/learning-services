@@ -2,7 +2,7 @@ spring:
   config:
     import: classpath:config-data.yml,state-city-data.yml
   datasource:
-    url: jdbc:mysql://localhost:3306/edu_market_place?useSSL=false&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3306/edu_market_place?useSSL=false&serverTimezone=UTC&allowMultiQueries=true
     username: root
     password: password
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -26,6 +26,7 @@ spring:
     enabled: true
     locations: classpath:db/migration,classpath:db/metadata
     baselineOnMigrate: true
+    out-of-order: true
   data:
     redis:
       host: localhost

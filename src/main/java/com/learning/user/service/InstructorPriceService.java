@@ -2,8 +2,8 @@ package com.learning.user.service;
 
 import com.learning.user.dto.InstructorPriceRequest;
 import com.learning.user.dto.InstructorRateResponse;
-import com.learning.user.entity.InstructorPrice;
-import com.learning.user.repository.InstructorPriceRepository;
+import com.learning.user.dao.entity.InstructorPrice;
+import com.learning.user.dao.repository.InstructorPriceRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

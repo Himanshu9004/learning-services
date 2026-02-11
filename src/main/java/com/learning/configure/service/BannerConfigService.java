@@ -2,8 +2,8 @@ package com.learning.configure.service;
 
 import com.learning.configure.dto.BannerRequest;
 import com.learning.configure.dto.BannerConfigResponse;
-import com.learning.configure.entity.BannerConfig;
-import com.learning.configure.repository.BannerConfigRepository;
+import com.learning.configure.dao.entity.BannerConfig;
+import com.learning.configure.dao.repository.BannerConfigRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;

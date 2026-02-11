@@ -1,8 +1,8 @@
 package com.learning.user.service;
 
 import com.learning.user.dto.LearnerStatsRequest;
-import com.learning.user.entity.LearnerStats;
-import com.learning.user.repository.LearnerStatsRepository;
+import com.learning.user.dao.entity.LearnerStats;
+import com.learning.user.dao.repository.LearnerStatsRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

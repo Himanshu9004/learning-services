@@ -2,9 +2,9 @@ package com.learning.user.service;
 
 import com.learning.user.dto.AddressRequest;
 import com.learning.user.dto.AddressResponse;
-import com.learning.user.entity.UserAddress;
-import com.learning.user.repository.UserAddressRepository;
-import com.learning.user.repository.UserProfileRepository;
+import com.learning.user.dao.entity.UserAddress;
+import com.learning.user.dao.repository.UserAddressRepository;
+import com.learning.user.dao.repository.UserProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.BeanUtils;
 import org.springframework.http.HttpStatus;
