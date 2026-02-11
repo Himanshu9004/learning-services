@@ -42,8 +42,8 @@ aws:
     bucket: edu-config-data
     filePath: static-data/
     fileUrlExpiry: 7
-    accessKey: AKIA2ELEWHV5NZJKQME7
-    secretKey: X
+    accessKey: ****
+    secretKey: ***
     fileUrl: https://edu-config-data.s3.ap-south-1.amazonaws.com/
     bucketRegion: ap-south-1
 logging:
