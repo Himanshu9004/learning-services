@@ -41,4 +41,7 @@ bin/
 # Application specific
 application-local.yml
 application-dev.yml
+**/application-dev.yml
+src/main/resources/application-dev.yml
+src/test/resources/application-dev.yml
 

@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface CohortSubcategoryRepository extends JpaRepository<CohortSubcategory, Integer> {
-    List<CohortSubcategory> findByCategoryId(Integer categoryId);
+    List<CohortSubcategory> findByCohortCategoryId(Integer cohortCategoryId);
     List<CohortSubcategory> findBySubCategoryId(Integer subCategoryId);
     List<CohortSubcategory> findByIsPopular(Boolean isPopular);
     Optional<CohortSubcategory> findBySlug(String slug);

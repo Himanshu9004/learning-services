@@ -51,7 +51,7 @@ public class CohortSubcategoryService {
     }
 
     public List<CohortSubcategoryResponse> getCohortSubcategoriesByCategoryId(Integer categoryId) {
-        return cohortSubcategoryRepository.findByCategoryId(categoryId).stream()
+        return cohortSubcategoryRepository.findByCohortCategoryId(categoryId).stream()
                 .map(this::mapToResponse)
                 .collect(Collectors.toList());
     }

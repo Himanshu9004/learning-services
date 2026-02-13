@@ -5,11 +5,13 @@ import com.learning.configure.dto.CohortCategoryRequest;
 import com.learning.configure.dto.CohortCategoryResponse;
 import com.learning.configure.dto.CohortSubcategoryRequest;
 import com.learning.configure.dto.CohortSubcategoryResponse;
+import com.learning.configure.service.CohortAggregateService;
 import com.learning.configure.service.CohortCategoryService;
 import com.learning.configure.service.CohortSubcategoryService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +25,26 @@ public class CohortController {
 
     private final CohortCategoryService cohortCategoryService;
     private final CohortSubcategoryService cohortSubcategoryService;
+    private final CohortAggregateService cohortAggregateService;
+
+    // ==================== Cohort Aggregate Endpoints ====================
+
+    @Operation(summary = "Get all cohort categories with their subcategories")
+    @GetMapping("/full")
+    public ResponseEntity<List<Map<String, Object>>> getAllCohortCategoriesFull() {
+        List<Map<String, Object>> result = cohortAggregateService.getAllCohortCategoriesFull();
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
+
+    @Operation(summary = "Get cohort category with subcategories by ID")
+    @GetMapping("/{id}/full")
+    public ResponseEntity<Map<String, Object>> getCohortCategoryFullById(@PathVariable Integer id) {
+        Map<String, Object> result = cohortAggregateService.getCohortCategoryFullById(id);
+        if (result == null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(result, HttpStatus.OK);
+    }
 
     // ==================== Cohort Category Endpoints ====================
 

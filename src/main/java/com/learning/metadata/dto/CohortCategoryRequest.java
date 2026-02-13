@@ -11,5 +11,6 @@ public class CohortCategoryRequest {
     private String iconUrl;
     private String description;
     private Boolean isPopular;
+    private Integer ordering;
 }
 

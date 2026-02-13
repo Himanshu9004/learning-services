@@ -4,13 +4,14 @@ import lombok.Data;
 
 @Data
 public class CohortSubcategoryRequest {
-    private Integer categoryId;
+    private Integer cohortCategoryId;
     private Integer subCategoryId;
     private String name;
     private String slug;
     private String iconUrl;
     private String description;
-    private Object value;
+    private Object optionValue;
     private Boolean isPopular;
+    private Boolean ordering;
 }
 
